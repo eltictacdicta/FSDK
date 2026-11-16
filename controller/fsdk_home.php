@@ -462,20 +462,49 @@ class fsdk_home extends fs_controller
 
         $plugins_a_limpiar = array_values(array_unique(array_filter(array_map('strval', $plugins_a_limpiar))));
 
+        $lote = [];
         foreach ($this->plugins_desactivados as $plugin) {
-            if (!in_array($plugin['nombre'], $plugins_a_limpiar)) {
-                continue;
+            if (in_array($plugin['nombre'], $plugins_a_limpiar)) {
+                $plugins_procesados[] = $plugin['nombre'];
+                $lote = array_merge($lote, $plugin['tablas']);
             }
+        }
+        // Two plugins can declare the same table; it is dropped once.
+        $lote = array_values(array_unique($lote));
 
-            $plugins_procesados[] = $plugin['nombre'];
-            foreach ($plugin['tablas'] as $tabla) {
-                $sql = "DROP TABLE IF EXISTS " . $tabla;
-                if ($this->db->exec($sql)) {
-                    $tablas_eliminadas[] = $tabla;
-                } else {
-                    $tablas_error[] = $tabla;
+        $mysql = FS_DB_TYPE === 'MYSQL';
+        $fks_eliminadas = [];
+        if ($mysql && !empty($lote)) {
+            // Las FK de tablas ajenas al lote se eliminan (equivalente al CASCADE de PostgreSQL):
+            // dejarlas colgando rompería los INSERT en la tabla hija.
+            $in = implode(',', array_map([$this->db, 'var2str'], $lote));
+            $fks = $this->db->select("SELECT DISTINCT TABLE_NAME AS tabla, CONSTRAINT_NAME AS fk"
+                . " FROM information_schema.KEY_COLUMN_USAGE WHERE TABLE_SCHEMA = DATABASE()"
+                . " AND REFERENCED_TABLE_NAME IN (" . $in . ") AND TABLE_NAME NOT IN (" . $in . ")");
+            foreach ($fks ?: [] as $fk) {
+                if ($this->db->exec('ALTER TABLE `' . $fk['tabla'] . '` DROP FOREIGN KEY `' . $fk['fk'] . '`')) {
+                    $fks_eliminadas[] = $fk['tabla'] . '.' . $fk['fk'];
                 }
             }
+            // Las FK entre tablas del propio lote solo dependen del orden de borrado.
+            $this->db->exec('SET FOREIGN_KEY_CHECKS = 0;');
+        }
+
+        foreach ($lote as $tabla) {
+            $sql = $mysql ? 'DROP TABLE IF EXISTS `' . $tabla . '`' : 'DROP TABLE IF EXISTS "' . $tabla . '" CASCADE';
+            if ($this->db->exec($sql)) {
+                $tablas_eliminadas[] = $tabla;
+            } else {
+                $tablas_error[] = $tabla;
+            }
+        }
+
+        if ($mysql && !empty($lote)) {
+            $this->db->exec('SET FOREIGN_KEY_CHECKS = 1;');
+        }
+
+        if (!empty($fks_eliminadas)) {
+            $this->new_advice('Se eliminaron claves foráneas de otras tablas que apuntaban a las eliminadas: ' . implode(', ', $fks_eliminadas));
         }
 
         if (!empty($tablas_eliminadas)) {

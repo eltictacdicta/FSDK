@@ -1,9 +1,9 @@
 {% include 'header.html.twig' %}
 
-{% if fsc.url_recarga %}
+{% if fsc.gdp_recarga %}
 <script type="text/javascript">
    function recargar() {
-      window.location.href = '{{ fsc.url_recarga|e('js') }}';
+      document.querySelector('button[form="f_gdp"][value="{{ fsc.gdp_recarga }}"]').click();
    }
 
    $(document).ready(function () {
@@ -151,35 +151,35 @@
          <div class="modal-body">
             <div class="row">
                <div class="col-sm-4">
-                  <a href="{{ fsc.url() }}&gdp=fabricantes" class="btn btn-sm btn-block btn-default"><i class="fa fa-folder" aria-hidden="true"></i> Fabricantes</a>
+                  <button type="submit" form="f_gdp" name="gdp" value="fabricantes" class="btn btn-sm btn-block btn-default"><i class="fa fa-folder" aria-hidden="true"></i> Fabricantes</button>
                   <br />
-                  <a href="{{ fsc.url() }}&gdp=familias" class="btn btn-sm btn-block btn-default"><i class="fa fa-folder" aria-hidden="true"></i> Familias</a>
+                  <button type="submit" form="f_gdp" name="gdp" value="familias" class="btn btn-sm btn-block btn-default"><i class="fa fa-folder" aria-hidden="true"></i> Familias</button>
                   <br />
-                  <a href="{{ fsc.url() }}&gdp=articulos" class="btn btn-sm btn-block btn-default"><i class="fa fa-cubes" aria-hidden="true"></i> Artículos</a>
+                  <button type="submit" form="f_gdp" name="gdp" value="articulos" class="btn btn-sm btn-block btn-default"><i class="fa fa-cubes" aria-hidden="true"></i> Artículos</button>
                   <br />
-                  <a href="{{ fsc.url() }}&gdp=agentes" class="btn btn-sm btn-block btn-default"><i class="fa fa-users" aria-hidden="true"></i> Empleados</a>
-                  <br />
-               </div>
-               <div class="col-sm-4">
-                  <a href="{{ fsc.url() }}&gdp=proveedores" class="btn btn-sm btn-block btn-default"><i class="fa fa-users" aria-hidden="true"></i> Proveedores</a>
-                  <br />
-                  <a href="{{ fsc.url() }}&gdp=albaranesprov" class="btn btn-sm btn-block btn-default"><i class="fa fa-copy" aria-hidden="true"></i> {{ constant('FS_ALBARANES') }} de compra</a>
-                  <br />
-                  <a href="{{ fsc.url() }}&gdp=pedidosprov" class="btn btn-sm btn-block btn-default"><i class="fa fa-copy" aria-hidden="true"></i> {{ constant('FS_PEDIDOS') }} de compra</a>
+                  <button type="submit" form="f_gdp" name="gdp" value="agentes" class="btn btn-sm btn-block btn-default"><i class="fa fa-users" aria-hidden="true"></i> Empleados</button>
                   <br />
                </div>
                <div class="col-sm-4">
-                  <a href="{{ fsc.url() }}&gdp=gruposcli" class="btn btn-sm btn-block btn-default"><i class="fa fa-folder" aria-hidden="true"></i> Grupos de clientes</a>
+                  <button type="submit" form="f_gdp" name="gdp" value="proveedores" class="btn btn-sm btn-block btn-default"><i class="fa fa-users" aria-hidden="true"></i> Proveedores</button>
                   <br />
-                  <a href="{{ fsc.url() }}&gdp=clientes" class="btn btn-sm btn-block btn-default"><i class="fa fa-users" aria-hidden="true"></i> Clientes</a>
+                  <button type="submit" form="f_gdp" name="gdp" value="albaranesprov" class="btn btn-sm btn-block btn-default"><i class="fa fa-copy" aria-hidden="true"></i> {{ constant('FS_ALBARANES') }} de compra</button>
                   <br />
-                  <a href="{{ fsc.url() }}&gdp=albaranescli" class="btn btn-sm btn-block btn-default"><i class="fa fa-copy" aria-hidden="true"></i> {{ constant('FS_ALBARANES') }} de venta</a>
+                  <button type="submit" form="f_gdp" name="gdp" value="pedidosprov" class="btn btn-sm btn-block btn-default"><i class="fa fa-copy" aria-hidden="true"></i> {{ constant('FS_PEDIDOS') }} de compra</button>
                   <br />
-                  <a href="{{ fsc.url() }}&gdp=pedidoscli" class="btn btn-sm btn-block btn-default"><i class="fa fa-copy" aria-hidden="true"></i> {{ constant('FS_PEDIDOS') }} de venta</a>
+               </div>
+               <div class="col-sm-4">
+                  <button type="submit" form="f_gdp" name="gdp" value="gruposcli" class="btn btn-sm btn-block btn-default"><i class="fa fa-folder" aria-hidden="true"></i> Grupos de clientes</button>
                   <br />
-                  <a href="{{ fsc.url() }}&gdp=presupuestoscli" class="btn btn-sm btn-block btn-default"><i class="fa fa-copy" aria-hidden="true"></i> {{ constant('FS_PRESUPUESTOS') }} de venta</a>
+                  <button type="submit" form="f_gdp" name="gdp" value="clientes" class="btn btn-sm btn-block btn-default"><i class="fa fa-users" aria-hidden="true"></i> Clientes</button>
                   <br />
-                  <a href="{{ fsc.url() }}&gdp=servicioscli" class="btn btn-sm btn-block btn-default"><i class="fa fa-copy" aria-hidden="true"></i> {{ constant('FS_SERVICIOS') }} a clientes</a>
+                  <button type="submit" form="f_gdp" name="gdp" value="albaranescli" class="btn btn-sm btn-block btn-default"><i class="fa fa-copy" aria-hidden="true"></i> {{ constant('FS_ALBARANES') }} de venta</button>
+                  <br />
+                  <button type="submit" form="f_gdp" name="gdp" value="pedidoscli" class="btn btn-sm btn-block btn-default"><i class="fa fa-copy" aria-hidden="true"></i> {{ constant('FS_PEDIDOS') }} de venta</button>
+                  <br />
+                  <button type="submit" form="f_gdp" name="gdp" value="presupuestoscli" class="btn btn-sm btn-block btn-default"><i class="fa fa-copy" aria-hidden="true"></i> {{ constant('FS_PRESUPUESTOS') }} de venta</button>
+                  <br />
+                  <button type="submit" form="f_gdp" name="gdp" value="servicioscli" class="btn btn-sm btn-block btn-default"><i class="fa fa-copy" aria-hidden="true"></i> {{ constant('FS_SERVICIOS') }} a clientes</button>
                   <br />
                </div>
             </div>
@@ -272,6 +272,14 @@
    </div>
 </form>
 
+<form id="f_gdp" action="{{ fsc.url() }}" method="post">
+   {{ csrf_field() }}
+</form>
+<form id="f_clean_one" action="{{ fsc.url() }}" method="post">
+   {{ csrf_field() }}
+   <input type="hidden" name="clean_plugin_tables" value="TRUE">
+</form>
+
 <form action="{{ fsc.url() }}" method="post"
    onsubmit="return confirm('¿Estás seguro de que quieres eliminar las tablas de los plugins seleccionados? Esta acción no se puede deshacer.')">
    {{ csrf_field() }}
@@ -325,11 +333,11 @@
                            <td>{{ plugin.tablas_texto }}</td>
                            <td>{{ plugin.num_tablas }}</td>
                            <td>
-                              <a href="{{ fsc.url() }}&clean_plugin_tables=TRUE&plugins={{ plugin.nombre }}"
+                              <button type="submit" form="f_clean_one" name="plugins" value="{{ plugin.nombre }}"
                                  class="btn btn-xs btn-danger"
                                  onclick="return confirm('¿Eliminar solo las tablas del plugin {{ plugin.nombre|e('js') }}?')">
                                  <i class="fa fa-trash-o" aria-hidden="true"></i> Solo este
-                              </a>
+                              </button>
                            </td>
                         </tr>
                         {% endfor %}

@@ -32,7 +32,7 @@ class fsdk_home extends fs_controller
 {
 
     public $tablas;
-    public $url_recarga;
+    public $gdp_recarga;
     public $plugins_desactivados;
     public $tablas_a_eliminar;
     public $total_tablas_a_eliminar;
@@ -44,7 +44,7 @@ class fsdk_home extends fs_controller
 
     protected function private_core()
     {
-        $this->url_recarga = FALSE;
+        $this->gdp_recarga = FALSE;
         $this->plugins_desactivados = [];
         $this->tablas_a_eliminar = [];
         $this->total_tablas_a_eliminar = 0;
@@ -56,16 +56,16 @@ class fsdk_home extends fs_controller
         }
 
         // Limpiar tablas de plugins desactivados
-        if (isset($_GET['clean_plugin_tables']) || isset($_POST['clean_plugin_tables'])) {
+        if (isset($_POST['clean_plugin_tables'])) {
             $this->limpiar_tablas_plugins_desactivados();
         }
 
         // Cargar información de plugins desactivados
         $this->cargar_plugins_desactivados();
 
-        if (isset($_GET['gdp'])) {
+        if (isset($_POST['gdp'])) {
             $gdp = new generar_datos_prueba($this->db, $this->empresa);
-            switch ($_GET['gdp']) {
+            switch ($_POST['gdp']) {
                 case 'fabricantes':
                     if (class_exists('fabricante')) {
                         $num = $gdp->fabricantes();
@@ -90,7 +90,7 @@ class fsdk_home extends fs_controller
                         $this->new_message('Generados ' . $num . ' artículos.', true);
                         $this->new_message('Recargando... &nbsp; <i class="fa fa-refresh fa-spin"></i>');
 
-                        $this->url_recarga = $this->url() . '&gdp=articulos';
+                        $this->gdp_recarga = 'articulos';
                     } else {
                         $this->new_error_msg('Instala el plugin facturacion_base.');
                     }
@@ -109,7 +109,7 @@ class fsdk_home extends fs_controller
                         $this->new_message('Generados ' . $num . ' clientes.', true);
                         $this->new_message('Recargando... &nbsp; <i class="fa fa-refresh fa-spin"></i>');
 
-                        $this->url_recarga = $this->url() . '&gdp=clientes';
+                        $this->gdp_recarga = 'clientes';
                     } else {
                         $this->new_error_msg('Instala el plugin facturacion_base.');
                     }
@@ -126,7 +126,7 @@ class fsdk_home extends fs_controller
                         $this->new_message('Generados ' . $num . ' proveedores.', true);
                         $this->new_message('Recargando... &nbsp; <i class="fa fa-refresh fa-spin"></i>');
 
-                        $this->url_recarga = $this->url() . '&gdp=proveedores';
+                        $this->gdp_recarga = 'proveedores';
                     } else {
                         $this->new_error_msg('Instala el plugin facturacion_base.');
                     }
@@ -138,7 +138,7 @@ class fsdk_home extends fs_controller
                         $this->new_message('Generados ' . $num . ' ' . FS_PRESUPUESTOS . ' de venta.', true);
                         $this->new_message('Recargando... &nbsp; <i class="fa fa-refresh fa-spin"></i>');
 
-                        $this->url_recarga = $this->url() . '&gdp=presupuestoscli';
+                        $this->gdp_recarga = 'presupuestoscli';
                     } else {
                         $this->new_error_msg('Instala el plugin presupuestos_y_pedidos.');
                     }
@@ -150,7 +150,7 @@ class fsdk_home extends fs_controller
                         $this->new_message('Generados ' . $num . ' ' . FS_PEDIDOS . ' de compra.', true);
                         $this->new_message('Recargando... &nbsp; <i class="fa fa-refresh fa-spin"></i>');
 
-                        $this->url_recarga = $this->url() . '&gdp=pedidosprov';
+                        $this->gdp_recarga = 'pedidosprov';
                     } else {
                         $this->new_error_msg('Instala el plugin presupuestos_y_pedidos.');
                     }
@@ -162,7 +162,7 @@ class fsdk_home extends fs_controller
                         $this->new_message('Generados ' . $num . ' ' . FS_PEDIDOS . ' de venta.', true);
                         $this->new_message('Recargando... &nbsp; <i class="fa fa-refresh fa-spin"></i>');
 
-                        $this->url_recarga = $this->url() . '&gdp=pedidoscli';
+                        $this->gdp_recarga = 'pedidoscli';
                     } else {
                         $this->new_error_msg('Instala el plugin presupuestos_y_pedidos.');
                     }
@@ -174,7 +174,7 @@ class fsdk_home extends fs_controller
                         $this->new_message('Generados ' . $num . ' ' . FS_ALBARANES . ' de compra.', true);
                         $this->new_message('Recargando... &nbsp; <i class="fa fa-refresh fa-spin"></i>');
 
-                        $this->url_recarga = $this->url() . '&gdp=albaranesprov';
+                        $this->gdp_recarga = 'albaranesprov';
                     } else {
                         $this->new_error_msg('Instala el plugin facturacion_base.');
                     }
@@ -186,7 +186,7 @@ class fsdk_home extends fs_controller
                         $this->new_message('Generados ' . $num . ' ' . FS_ALBARANES . ' de venta.', true);
                         $this->new_message('Recargando... &nbsp; <i class="fa fa-refresh fa-spin"></i>');
 
-                        $this->url_recarga = $this->url() . '&gdp=albaranescli';
+                        $this->gdp_recarga = 'albaranescli';
                     } else {
                         $this->new_error_msg('Instala el plugin facturacion_base.');
                     }
@@ -198,7 +198,7 @@ class fsdk_home extends fs_controller
                         $this->new_message('Generados ' . $num . ' ' . FS_SERVICIOS . ' a clientes.', true);
                         $this->new_message('Recargando... &nbsp; <i class="fa fa-refresh fa-spin"></i>');
 
-                        $this->url_recarga = $this->url() . '&gdp=servicioscli';
+                        $this->gdp_recarga = 'servicioscli';
                     } else {
                         $this->new_error_msg('Instala el plugin servicios.');
                     }
@@ -446,14 +446,6 @@ class fsdk_home extends fs_controller
             $plugins_a_limpiar = is_array($_POST['plugins'])
                 ? $_POST['plugins']
                 : array_filter(array_map('trim', explode(',', (string) $_POST['plugins'])));
-        } else if (isset($_GET['plugins'])) {
-            // Compatibilidad por parámetro plugins (GET)
-            $plugins_a_limpiar = is_array($_GET['plugins'])
-                ? $_GET['plugins']
-                : array_filter(array_map('trim', explode(',', (string) $_GET['plugins'])));
-        } else if (isset($_GET['plugin'])) {
-            // Compatibilidad con eliminación individual por URL
-            $plugins_a_limpiar = [$_GET['plugin']];
         } else {
             // Si no hay selección, no hacer nada (requiere selección explícita)
             $this->new_message('No se seleccionó ningún plugin para limpiar.', true);

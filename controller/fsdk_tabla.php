@@ -19,6 +19,7 @@
 
 require_once __DIR__ . '/../lib/xml_from_table.php';
 
+#[\FSFramework\Attribute\AdminOnly]
 class fsdk_tabla extends fs_controller
 {
 

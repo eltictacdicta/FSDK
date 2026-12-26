@@ -22,6 +22,7 @@
  *
  * @author carlos
  */
+#[\FSFramework\Attribute\AdminOnly]
 class fsdk_plan_contable extends fs_controller
 {
 

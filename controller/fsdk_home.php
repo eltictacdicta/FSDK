@@ -28,6 +28,7 @@ if (!defined('FS_SERVICIOS')) {
  *
  * @author carlos
  */
+#[\FSFramework\Attribute\AdminOnly]
 class fsdk_home extends fs_controller
 {
 
@@ -44,6 +45,13 @@ class fsdk_home extends fs_controller
 
     protected function private_core()
     {
+        // Los núcleos antiguos ignoran #[AdminOnly], y aquí se borran tablas y config.php.
+        if (!$this->user->admin) {
+            $this->template = FALSE;
+            $this->new_error_msg('Solamente un administrador puede usar FSDK.');
+            return;
+        }
+
         $this->gdp_recarga = FALSE;
         $this->plugins_desactivados = [];
         $this->tablas_a_eliminar = [];
